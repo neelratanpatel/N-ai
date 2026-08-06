@@ -1,0 +1,353 @@
+/* ========================= */
+/* NAVBAR CONTAINER */
+/* ========================= */
+
+.navbar {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100vw;
+  height: 72px;
+
+  padding: 0 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  /* Glass effect */
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+
+  z-index: 1000;
+
+  transition: all 0.35s ease;
+}
+
+/* ========================= */
+/* SCROLL EFFECT */
+/* ========================= */
+
+.navbar-shrink {
+  height: 60px;
+
+  padding: 0 18px;
+
+  backdrop-filter: blur(4px);
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* ========================= */
+/* LOGO */
+/* ========================= */
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+
+  cursor: pointer;
+
+  user-select: none;
+}
+
+.logo-n {
+  font-size: 2.8rem;
+
+  font-family: Georgia, serif;
+
+  font-weight: 700;
+
+  margin-right: 2px;
+
+  transition: 0.3s ease;
+}
+
+.logo-dash {
+  font-size: 1.2rem;
+
+  font-family: Inter, sans-serif;
+
+  font-weight: 300;
+
+  letter-spacing: 3px;
+
+  transition: 0.3s ease;
+}
+
+.logo-rest {
+  font-size: 1.5rem;
+
+  font-family: Inter, sans-serif;
+
+  font-weight: 300;
+
+  letter-spacing: 1px;
+
+  transition: 0.3s ease;
+}
+
+/* Scroll होने पर logo छोटा होगा */
+
+.navbar-shrink .logo-n {
+  font-size: 2.3rem;
+}
+
+.navbar-shrink .logo-rest {
+  font-size: 1.2rem;
+}
+
+/* ========================= */
+/* NAVIGATION LINKS */
+/* ========================= */
+
+.navbar__links {
+  display: flex;
+
+  align-items: center;
+
+  gap: 32px;
+
+  list-style: none;
+}
+
+.navbar__links li {
+  position: relative;
+
+  font-size: 0.95rem;
+
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+/* Underline effect */
+
+.navbar__links li::after {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  bottom: -7px;
+
+  transform: translateX(-50%);
+
+  width: 0;
+  height: 1px;
+
+  border-radius: 999px;
+
+  background: currentColor;
+
+  transition: width 0.3s ease;
+}
+
+.navbar__links li:hover::after {
+  width: 100%;
+}
+
+/* ========================= */
+/* BUTTONS CONTAINER */
+/* ========================= */
+
+.navbar__actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+/* ========================= */
+/* COMMON BUTTON STYLE */
+/* ========================= */
+
+.theme-btn,
+.signin-btn,
+.start-btn,
+.hamburger {
+  border: none;
+
+  outline: none;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+/* ========================= */
+/* THEME BUTTON */
+/* ========================= */
+
+.theme-btn {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+
+  font-size: 1rem;
+}
+
+.theme-btn:hover {
+  transform: rotate(20deg) scale(1.08);
+}
+
+/* ========================= */
+/* GET STARTED BUTTON */
+/* ========================= */
+
+.start-btn {
+  margin-right: 50px;
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 12px 22px;
+
+  border-radius: 999px;
+
+  border: none;
+
+  color: white;
+
+  cursor: pointer;
+
+  transition: all 0.35s ease;
+}
+
+.start-btn span {
+  position: relative;
+
+  z-index: 10;
+}
+
+/* Shine effect */
+
+.start-btn::before {
+  content: "";
+
+  position: absolute;
+
+  top: -100%;
+  left: -100%;
+
+  width: 300%;
+  height: 300%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+
+  transform: rotate(25deg);
+
+  transition: 0.8s ease;
+}
+
+.start-btn:hover::before {
+  left: 120%;
+}
+
+.start-btn:hover {
+  transform: translateY(0px) scale(1.03);
+}
+
+/* ========================= */
+/* HAMBURGER BUTTON */
+/* ========================= */
+
+.hamburger {
+  display: none;
+
+  font-size: 2rem;
+
+  background: transparent;
+
+  border: none;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+/* ========================= */
+/* MOBILE RESPONSIVE */
+/* ========================= */
+
+@media (max-width: 950px) {
+  .navbar {
+    padding: 0 15px;
+  }
+
+  .navbar__links {
+    position: absolute;
+
+    top: 72px;
+    left: 0;
+
+    width: 100%;
+
+    display: none;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 25px;
+
+    padding: 25px 0 40px;
+
+    backdrop-filter: blur(25px);
+
+    text-align: center;
+  }
+
+  .navbar__links.active {
+    display: flex;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .mobile-btn-container {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    width: 100%;
+
+    margin-top: 20px;
+
+    padding-top: 20px;
+  }
+
+  .mobile-btn-container::after {
+    display: none !important;
+  }
+
+  .mobile-btn-container:hover {
+    transform: none !important;
+  }
+
+  .start-btn {
+  margin-right: 50px;
+}
+
+  .logo-n {
+    font-size: 2.2rem;
+  }
+
+  .logo-rest {
+    font-size: 1.2rem;
+  }
+}

@@ -1,0 +1,93 @@
+.product-section {
+  padding: 120px 80px;
+}
+
+.product-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.product-tag {
+  font-size: 0.9rem;
+  letter-spacing: 5px;
+  opacity: 0.7;
+  margin-bottom: 20px;
+}
+
+.product-title {
+  font-size: 4rem;
+  font-weight: 200;
+  margin-bottom: 25px;
+}
+
+.product-subtitle {
+  font-size: 1.1rem;
+  opacity: 0.7;
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+.product-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(280px, 1fr));
+
+  gap: 30px;
+}
+
+.product-card {
+  padding: 35px;
+
+  border-radius: 30px;
+
+  background: rgba(255, 255, 255, 0.05);
+
+  backdrop-filter: blur(20px);
+
+  transition: 0.4s ease;
+
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-12px);
+}
+
+.product-icon {
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+}
+
+.product-card h3 {
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-bottom: 15px;
+}
+
+.product-card p {
+  line-height: 1.7;
+  opacity: 0.7;
+  margin-bottom: 25px;
+}
+
+.product-card button {
+  border: none;
+
+  background: transparent;
+
+  font-size: 1rem;
+
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .product-section {
+    padding: 80px 20px;
+  }
+
+  .product-title {
+    font-size: 2.5rem;
+  }
+}

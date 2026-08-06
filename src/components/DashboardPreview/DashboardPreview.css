@@ -1,0 +1,51 @@
+.dashboard {
+  padding: 120px 80px;
+  text-align: center;
+}
+
+.dashboard-title {
+  font-size: 3.5rem;
+  font-weight: 200;
+  margin-bottom: 60px;
+}
+
+.dashboard-card {
+  padding: 40px;
+  border-radius: 30px;
+
+  background: rgba(255, 255, 255, 0.05);
+
+  backdrop-filter: blur(20px);
+}
+
+.stats {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.stat-box {
+  flex: 1;
+
+  padding: 25px;
+
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.stat-box h3 {
+  font-size: 2rem;
+}
+
+.graph {
+  height: 300px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    135deg,
+    #6d5dfc,
+    #00d4ff
+  );
+}
