@@ -1,46 +1,143 @@
+/* ========================= */
+/* SECTION */
+/* ========================= */
+
 .cta {
   padding: 120px 80px;
 }
 
+/* ========================= */
+/* MAIN BOX */
+/* ========================= */
+
 .cta-box {
-  padding: 80px;
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 90px 60px;
 
   border-radius: 40px;
 
   text-align: center;
 
-  background: linear-gradient(
-    135deg,
-    rgba(109, 93, 252, 0.15),
-    rgba(0, 212, 255, 0.1)
-  );
-
   backdrop-filter: blur(30px);
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
 }
+
+/* Glow effect */
+
+.cta-box::before {
+  content: "";
+
+  position: absolute;
+
+  width: 350px;
+  height: 350px;
+
+  top: -180px;
+  left: -120px;
+
+  border-radius: 50%;
+
+  background: rgba(109, 93, 252, 0.15);
+
+  filter: blur(120px);
+
+  z-index: 0;
+}
+
+.cta-box::after {
+  content: "";
+
+  position: absolute;
+
+  width: 350px;
+  height: 350px;
+
+  right: -150px;
+  bottom: -180px;
+
+  border-radius: 50%;
+
+  background: rgba(0, 212, 255, 0.12);
+
+  filter: blur(120px);
+
+  z-index: 0;
+}
+
+/* ========================= */
+/* CONTENT */
+/* ========================= */
+
+.cta-box > * {
+  position: relative;
+
+  z-index: 2;
+}
+
+/* ========================= */
+/* TAG */
+/* ========================= */
 
 .cta-tag {
   letter-spacing: 5px;
-  opacity: 0.7;
 
-  margin-bottom: 20px;
-}
+  opacity: 0.8;
 
-.cta-title {
-  font-size: 4rem;
-  font-weight: 200;
+  font-size: 0.9rem;
 
   margin-bottom: 25px;
 }
+
+/* ========================= */
+/* TITLE */
+/* ========================= */
+
+.cta-title {
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+
+  font-weight: 700;
+
+  line-height: 1.1;
+
+  margin-bottom: 25px;
+}
+
+.cta-gradient {
+  background: linear-gradient(
+    135deg,
+    #6d5dfc,
+    #00d4ff,
+    #ff4d9d
+  );
+
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+/* ========================= */
+/* DESCRIPTION */
+/* ========================= */
 
 .cta-description {
   max-width: 700px;
 
   margin: auto;
 
-  line-height: 1.8;
+  line-height: 1.9;
 
-  opacity: 0.7;
+  font-size: 1.1rem;
+
+  opacity: 0.8;
 }
+
+/* ========================= */
+/* BUTTONS */
+/* ========================= */
 
 .cta-buttons {
   display: flex;
@@ -49,14 +146,14 @@
 
   gap: 20px;
 
-  margin-top: 40px;
+  margin-top: 45px;
 }
 
 .cta-primary,
 .cta-secondary {
-  padding: 16px 32px;
+  padding: 16px 34px;
 
-  border-radius: 50px;
+  border-radius: 999px;
 
   border: none;
 
@@ -64,40 +161,47 @@
 
   font-size: 1rem;
 
-  transition: 0.3s ease;
+  font-weight: 600;
+
+  transition: 0.35s ease;
 }
 
 .cta-primary {
-  background: #6d5dfc;
   color: white;
 }
 
 .cta-secondary {
   background: transparent;
 
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px);
 }
 
 .cta-primary:hover,
 .cta-secondary:hover {
   transform: translateY(-5px);
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
 }
 
-@media (max-width: 768px) {
+/* ========================= */
+/* MOBILE */
+/* ========================= */
 
+@media (max-width: 768px) {
   .cta {
     padding: 80px 20px;
   }
 
   .cta-box {
-    padding: 50px 25px;
-  }
-
-  .cta-title {
-    font-size: 2.5rem;
+    padding: 60px 25px;
   }
 
   .cta-buttons {
     flex-direction: column;
+  }
+
+  .cta-primary,
+  .cta-secondary {
+    width: 100%;
   }
 }

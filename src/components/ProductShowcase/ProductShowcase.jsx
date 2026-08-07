@@ -43,34 +43,49 @@ const products = [
   },
 ];
 
-function ProductShowcase() {
+function ProductShowcase({ colors }) {
   return (
     <section className="product-section" id="products">
       <div className="product-header">
         <p className="product-tag">OUR PRODUCTS</p>
 
         <h2 className="product-title">
-          One AI Platform. Eight Powerful Products.
+          One AI Platform.
+          <br />
+          Eight Powerful Products.
         </h2>
 
         <p className="product-subtitle">
-          Designed for sales, marketing, HR, healthcare, finance,
-          legal and real estate teams.
+          Designed for sales, marketing, HR, healthcare, finance, legal and real
+          estate teams.
         </p>
       </div>
 
       <div className="product-grid">
         {products.map((product, index) => (
-          <div className="product-card" key={index}>
-            <div className="product-icon">
-              {product.icon}
-            </div>
+          <div
+            className="product-card"
+            key={index}
+            style={{
+              background: colors.card,
+              border: `1px solid ${colors.border}`,
+            }}
+          >
+            <div className="product-icon">{product.icon}</div>
 
             <h3>{product.title}</h3>
 
             <p>{product.desc}</p>
 
-            <button>Explore →</button>
+            <button
+              style={{
+                background: colors.card,
+                color: colors.text,
+                border: `1px solid ${colors.border}`,
+              }}
+            >
+              Explore →
+            </button>
           </div>
         ))}
       </div>

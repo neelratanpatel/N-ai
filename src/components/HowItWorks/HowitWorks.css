@@ -1,19 +1,89 @@
+/* ========================= */
+/* SECTION */
+/* ========================= */
+
 .how {
   padding: 120px 80px;
+
   text-align: center;
+
+  position: relative;
+
+  overflow: hidden;
 }
+
+/* ========================= */
+/* TAG */
+/* ========================= */
 
 .how-tag {
+  display: inline-block;
+
+  padding: 10px 22px;
+
+  border-radius: 999px;
+
   letter-spacing: 4px;
-  opacity: 0.7;
-  margin-bottom: 20px;
+
+  font-size: 0.9rem;
+
+  opacity: 0.8;
+
+  margin-bottom: 25px;
+
+  backdrop-filter: blur(20px);
+
+  background: rgba(255, 255, 255, 0.05);
 }
 
+/* ========================= */
+/* TITLE */
+/* ========================= */
+
 .how-title {
-  font-size: 4rem;
-  font-weight: 200;
-  margin-bottom: 80px;
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+
+  font-weight: 700;
+
+  line-height: 1.1;
+
+  margin-bottom: 25px;
 }
+
+.how-gradient {
+  background: linear-gradient(
+    135deg,
+    #6c63ff,
+    #00c2ff,
+    #ff4d9d
+  );
+
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+/* ========================= */
+/* SUBTITLE */
+/* ========================= */
+
+.how-subtitle {
+  max-width: 700px;
+
+  margin: auto;
+
+  font-size: 1.1rem;
+
+  opacity: 0.7;
+
+  line-height: 1.8;
+
+  margin-bottom: 70px;
+}
+
+/* ========================= */
+/* GRID */
+/* ========================= */
 
 .how-grid {
   display: grid;
@@ -23,47 +93,119 @@
   gap: 30px;
 }
 
+/* ========================= */
+/* CARD */
+/* ========================= */
+
 .step-card {
-  padding: 40px;
+  padding: 45px 35px;
 
   border-radius: 30px;
 
-  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(25px);
 
-  transition: 0.4s ease;
+  transition: all 0.4s ease;
+
+  cursor: pointer;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.step-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: -100%;
+
+  left: -100%;
+
+  width: 250%;
+
+  height: 250%;
+
+  background: linear-gradient(
+    135deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+
+  transform: rotate(25deg);
+
+  transition: 0.8s;
+}
+
+.step-card:hover::before {
+  left: 120%;
 }
 
 .step-card:hover {
-  transform: translateY(-10px);
+  transform: translateY(-12px);
+
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
 }
+
+/* ========================= */
+/* NUMBER */
+/* ========================= */
 
 .step-number {
-  font-size: 3rem;
-  font-weight: 200;
+  font-size: 4rem;
 
-  opacity: 0.4;
+  font-weight: 800;
+
+  background: linear-gradient(
+    135deg,
+    #6c63ff,
+    #00c2ff
+  );
+
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
 }
 
+/* ========================= */
+/* TEXT */
+/* ========================= */
+
 .step-card h3 {
-  margin: 20px 0;
-  font-size: 1.5rem;
+  margin: 25px 0 15px;
+
+  font-size: 1.6rem;
+
+  font-weight: 600;
 }
 
 .step-card p {
   line-height: 1.8;
+
   opacity: 0.7;
+
+  font-size: 1rem;
 }
 
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
 @media (max-width: 900px) {
+  .how {
+    padding: 80px 20px;
+  }
+
   .how-grid {
     grid-template-columns: 1fr;
   }
 
-  .how-title {
-    font-size: 2.5rem;
+  .how-subtitle {
+    margin-bottom: 50px;
   }
 
-  .how {
-    padding: 80px 20px;
+  .step-card {
+    padding: 35px 25px;
   }
 }

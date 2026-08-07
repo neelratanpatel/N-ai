@@ -51,6 +51,16 @@
   cursor: pointer;
 
   user-select: none;
+
+    background: linear-gradient(
+    135deg,
+    #6d5dfc,
+    #00d4ff,
+    #ff4d9d
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .logo-n {

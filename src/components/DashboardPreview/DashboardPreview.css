@@ -1,51 +1,150 @@
+/* ========================= */
+/* DASHBOARD SECTION */
+/* ========================= */
+
 .dashboard {
   padding: 120px 80px;
+
   text-align: center;
+
+  position: relative;
+
+  overflow: hidden;
 }
 
-.dashboard-title {
-  font-size: 3.5rem;
-  font-weight: 200;
-  margin-bottom: 60px;
-}
+/* ========================= */
+/* TAG */
+/* ========================= */
 
-.dashboard-card {
-  padding: 40px;
-  border-radius: 30px;
+.dashboard-tag {
+  display: inline-block;
 
-  background: rgba(255, 255, 255, 0.05);
+  padding: 10px 22px;
+
+  border-radius: 999px;
+
+  font-size: 0.9rem;
+
+  letter-spacing: 4px;
+
+  margin-bottom: 30px;
 
   backdrop-filter: blur(20px);
 }
 
+/* ========================= */
+/* TITLE */
+/* ========================= */
+
+.dashboard-title {
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+
+  font-weight: 700;
+
+  line-height: 1.1;
+
+  margin-bottom: 70px;
+}
+
+/* ========================= */
+/* MAIN CARD */
+/* ========================= */
+
+.dashboard-card {
+  padding: 40px;
+
+  border-radius: 32px;
+
+  backdrop-filter: blur(25px);
+
+  overflow: hidden;
+}
+
+/* ========================= */
+/* STATS */
+/* ========================= */
+
 .stats {
   display: flex;
-  gap: 20px;
+
+  gap: 24px;
+
   margin-bottom: 40px;
 }
 
 .stat-box {
   flex: 1;
 
-  padding: 25px;
+  padding: 30px;
 
-  border-radius: 20px;
+  border-radius: 24px;
 
-  background: rgba(255, 255, 255, 0.06);
+  transition: 0.35s ease;
+}
+
+.stat-box:hover {
+  transform: translateY(-8px);
 }
 
 .stat-box h3 {
-  font-size: 2rem;
+  font-size: 2.3rem;
+
+  margin-bottom: 10px;
 }
 
+.stat-box p {
+  opacity: 0.7;
+}
+
+/* ========================= */
+/* GRAPH */
+/* ========================= */
+
 .graph {
-  height: 300px;
+  padding: 24px;
+  border-radius: 24px;
+}
 
-  border-radius: 20px;
+.graph-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
 
-  background: linear-gradient(
-    135deg,
-    #6d5dfc,
-    #00d4ff
-  );
+.graph-header h3 {
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.graph-header span {
+  opacity: 0.7;
+}
+
+.live-badge {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background: rgba(0, 255, 150, 0.15);
+}
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 80px 20px;
+  }
+
+  .stats {
+    flex-direction: column;
+  }
+
+  .dashboard-card {
+    padding: 24px;
+  }
+
+  .graph {
+    height: 220px;
+  }
 }

@@ -32,19 +32,19 @@ function App() {
 >
       <Navbar colors={colors} isDark={isDark} setIsDark={setIsDark}/>
 
-      <Hero colors={colors} />
+      <Hero colors={colors} isDark={isDark}/>
 
-      <ProductShowcase />
+      <ProductShowcase colors={colors} />
 
-      <DashboardPreview />
+      <DashboardPreview colors={colors} />
 
-      <HowItWorks />
+      <HowItWorks colors={colors} />
 
-      <Testimonials />
+      <Testimonials colors={colors} />
 
-      <CTA />
+      <CTA colors={colors} />
 
-      <Footer />
+      <Footer colors={colors}/>
     </div>
   );
 }
